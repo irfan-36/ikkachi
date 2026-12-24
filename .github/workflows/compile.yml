@@ -1,0 +1,43 @@
+name: Compile firmware
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "firmware/**"
+      - ".github/workflows/compile.yml"
+  pull_request:
+    paths:
+      - "firmware/**"
+      - ".github/workflows/compile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: ESP32 DevKit V1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Compile the sketch
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32doit-devkit-v1
+          platforms: |
+            - name: esp32:esp32
+              version: 4.0.0
+          libraries: |
+            - name: Adafruit SSD1306
+              version: 2.5.18
+            - name: Adafruit GFX Library
+              version: 2.0.0
+            - name: Adafruit BusIO
+              version: 1.17.4
+          sketch-paths: |
+            - firmware/ikkachi
+          enable-deltas-report: false
+          enable-warnings-report: false
