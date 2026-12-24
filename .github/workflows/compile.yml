@@ -17,8 +17,12 @@ permissions:
 
 jobs:
   compile:
-    name: ESP32 DevKit V1
+    name: ESP32 core ${{ matrix.core }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ["4.0.0", "3.3.12"]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -27,9 +31,12 @@ jobs:
         uses: arduino/compile-sketches@v1
         with:
           fqbn: esp32:esp32:esp32doit-devkit-v1
+          # Espressif's own index lists new core versions before the default
+          # Arduino index does.
           platforms: |
             - name: esp32:esp32
-              version: 4.0.0
+              version: ${{ matrix.core }}
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
           libraries: |
             - name: Adafruit SSD1306
               version: 2.5.18
