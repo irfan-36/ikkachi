@@ -110,12 +110,12 @@ Every push that changes the firmware is compiled by GitHub Actions with these ve
 
 | Component | Version |
 |---|---|
-| ESP32 Arduino core | 4.0.0 |
+| ESP32 Arduino core | 4.0.0 and 3.3.12 |
 | Adafruit SSD1306 | 2.5.18 |
 | Adafruit GFX Library | 2.0.0 |
 | Adafruit BusIO | 1.17.4 |
 
-The sketch uses about 1.04 MB, which is 79% of the default program space.
+On core 4.0.0 the sketch uses about 1.04 MB, which is 79% of the default program space.
 
 ## Using it
 
